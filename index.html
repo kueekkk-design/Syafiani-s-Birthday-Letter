@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Syafiani ☁️</title>
+    <style>
+        :root {
+            --cinna-blue: #b9e2f5;
+            --cinna-pink: #fbcce3;
+            --eye-blue: #5baed4;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--cinna-blue);
+            background-image: radial-gradient(white 2px, transparent 2px);
+            background-size: 40px 40px;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Improved Cinnamoroll Design */
+        .cinna-container {
+            position: relative;
+            width: 150px;
+            height: 100px;
+            margin: 0 auto 40px;
+        }
+
+        .head {
+            width: 140px;
+            height: 95px;
+            background: white;
+            border-radius: 70px 70px 60px 60px;
+            position: relative;
+            z-index: 5;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.05);
+            border: 2px solid #efefef;
+        }
+
+        /* Long, floppy official ears */
+        .ear {
+            width: 90px;
+            height: 50px;
+            background: white;
+            position: absolute;
+            top: 25px;
+            border-radius: 50px;
+            z-index: 2;
+            border: 2px solid #efefef;
+        }
+        .ear.l { left: -65px; transform: rotate(-15deg); border-top-right-radius: 20px; }
+        .ear.r { right: -65px; transform: rotate(15deg); border-top-left-radius: 20px; }
+
+        .eye {
+            width: 10px;
+            height: 14px;
+            background: var(--eye-blue);
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            animation: blink 4s infinite;
+        }
+        .eye.l { left: 40px; }
+        .eye.r { right: 40px; }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .blush {
+            width: 20px;
+            height: 10px;
+            background: #ffdae9;
+            border-radius: 50%;
+            position: absolute;
+            top: 65px;
+        }
+        .blush.l { left: 20px; }
+        .blush.r { right: 20px; }
+
+        /* The Card */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            width: 340px;
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            border: 8px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h1 { color: var(--eye-blue); font-size: 1.8rem; margin: 0; }
+        .name { color: var(--cinna-pink); font-size: 1.6rem; font-weight: bold; margin-bottom: 20px; display: block; }
+        
+        #lyrics {
+            min-height: 60px;
+            color: #667;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: var(--eye-blue);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); background: #4ca1c5; }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop>
+        <source src="https://files.catbox.moe/9p979l.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+<div class="cinna-container">
+            <div class="ear l"></div>
+            <div class="ear r"></div>
+            <div class="head">
+                <div class="eye l"></div>
+                <div class="eye r"></div>
+                <div class="blush l"></div>
+                <div class="blush r"></div>
+            </div>
+        </div>
+
+        <h1>Happy Birthday</h1>
+        <span class="name">Syafiani! ☁️</span>
+        
+        <div id="lyrics">
+            <p>Click below for your surprise...</p>
+        </div>
+
+        <button class="btn" id="playBtn" onclick="celebrate()">Buka Hadiah ✨</button>
+    </div>
+
+    <script>
+        const songLyrics = [
+            "Terima kasih, katanya...",
+            "Semua aku dirayakan.",
+            "Jangan menangis, ku dibuai...",
+            "Sampai tenang.",
+            "Hati ku seberat dunia,",
+            "Semua bentuknya kau rayakan. ✨"
+        ];
+
+        function celebrate() {
+            // Play Audio
+            document.getElementById('music').play();
+            document.getElementById('playBtn').style.display = 'none';
+
+            // Start Lyrics
+            let line = 0;
+            const lyricEl = document.getElementById('lyrics');
+            setInterval(() => {
+                lyricEl.style.opacity = 0;
+                setTimeout(() => {
+                    lyricEl.innerHTML = <b>${songLyrics[line]}</b>;
+                    lyricEl.style.opacity = 1;
+                    line = (line + 1) % songLyrics.length;
+                }, 500);
+            }, 3500);
+
+            // Confetti
+            setInterval(() => {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-20px';
+                c.style.backgroundColor = ['#b9e2f5', '#fbcce3', '#ffffff'][Math.floor(Math.random()*3)];
+                c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
